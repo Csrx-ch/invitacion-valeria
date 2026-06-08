@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cumpleaños de Valeria 🎉</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose: #E8527A;
+    --blush: #F2A7BC;
+    --cream: #FDF6F0;
+    --gold: #C9963A;
+    --deep: #2A1A2E;
+    --lavender: #C3A8D1;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--deep);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    padding: 20px;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(232,82,122,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 70% at 80% 90%, rgba(195,168,209,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 60% 40%, rgba(201,150,58,0.08) 0%, transparent 50%);
+    pointer-events: none;
+    animation: bgShift 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes bgShift {
+    0% { opacity: 0.7; }
+    100% { opacity: 1; }
+  }
+
+  .card {
+    position: relative;
+    max-width: 480px;
+    width: 100%;
+    background: linear-gradient(145deg, #FDF6F0 0%, #FDE8EF 40%, #F5E6FA 100%);
+    border-radius: 28px;
+    padding: 44px 40px 40px;
+    box-shadow:
+      0 0 0 1px rgba(232,82,122,0.12),
+      0 30px 80px rgba(42,26,46,0.5),
+      inset 0 1px 0 rgba(255,255,255,0.9);
+    animation: cardIn 0.9s cubic-bezier(0.22,1,0.36,1) both;
+    overflow: hidden;
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(40px) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .card::before, .card::after {
+    content: '';
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .card::before {
+    top: -40px; right: -40px;
+    background: radial-gradient(circle, rgba(232,82,122,0.25) 0%, transparent 70%);
+  }
+  .card::after {
+    bottom: -40px; left: -40px;
+    background: radial-gradient(circle, rgba(195,168,209,0.3) 0%, transparent 70%);
+  }
+
+  .dots {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    border-radius: 28px;
+  }
+  .dot {
+    position: absolute;
+    border-radius: 50%;
+    animation: floatDot linear infinite;
+    opacity: 0.55;
+  }
+  @keyframes floatDot {
+    0%   { transform: translateY(0) rotate(0deg); opacity: 0.55; }
+    100% { transform: translateY(-30px) rotate(360deg); opacity: 0.15; }
+  }
+
+  .surprise-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #2A1A2E, #4A2040);
+    border: 1.5px solid rgba(232,82,122,0.35);
+    border-radius: 50px;
+    padding: 7px 18px;
+    margin: 0 auto 18px;
+    width: fit-content;
+    animation: fadeSlide 0.7s 0.1s ease both;
+  }
+  .surprise-badge span {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--blush);
+    font-weight: 600;
+  }
+  .surprise-badge .shh {
+    font-size: 14px;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+
+  .header-emoji {
+    font-size: 46px;
+    text-align: center;
+    display: block;
+    margin-bottom: 6px;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .invited-label {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 500;
+    margin-bottom: 6px;
+    animation: fadeSlide 0.7s 0.2s ease both;
+  }
+
+  .name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(44px, 10vw, 64px);
+    font-weight: 700;
+    text-align: center;
+    line-height: 1;
+    margin-bottom: 6px;
+    background: linear-gradient(135deg, #2A1A2E 0%, #E8527A 60%, #C9963A 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fadeSlide 0.7s 0.3s ease both;
+  }
+
+  .turns {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: #888;
+    text-align: center;
+    margin-bottom: 24px;
+    animation: fadeSlide 0.7s 0.35s ease both;
+  }
+
+  .divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--rose), transparent);
+    margin: 0 auto 24px;
+    animation: fadeSlide 0.7s 0.4s ease both;
+  }
+
+  .details {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+    animation: fadeSlide 0.7s 0.5s ease both;
+  }
+
+  .detail-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(255,255,255,0.55);
+    border: 1px solid rgba(232,82,122,0.12);
+    border-radius: 14px;
+    padding: 12px 16px;
+    backdrop-filter: blur(4px);
+  }
+
+  .detail-icon { font-size: 20px; flex-shrink: 0; }
+  .detail-text { display: flex; flex-direction: column; }
+
+  .detail-label {
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 500;
+    margin-bottom: 2px;
+  }
+
+  .detail-value {
+    font-size: 14px;
+    color: var(--deep);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .bring-box {
+    background: linear-gradient(135deg, rgba(201,150,58,0.08), rgba(232,82,122,0.06));
+    border: 1.5px solid rgba(201,150,58,0.25);
+    border-radius: 16px;
+    padding: 16px 18px;
+    margin-bottom: 24px;
+    animation: fadeSlide 0.7s 0.55s ease both;
+  }
+  .bring-title {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .bring-items { display: flex; flex-direction: column; gap: 6px; }
+  .bring-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    color: var(--deep);
+  }
+  .bring-item span:first-child { font-size: 16px; }
+
+  .note {
+    font-size: 13px;
+    color: #7A6A80;
+    text-align: center;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-style: italic;
+    animation: fadeSlide 0.7s 0.6s ease both;
+  }
+
+  .btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    animation: fadeSlide 0.7s 0.7s ease both;
+  }
+
+  .confirm-btn, .saludo-btn {
+    display: block;
+    width: 100%;
+    padding: 16px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 16px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .confirm-btn {
+    background: linear-gradient(135deg, #E8527A 0%, #C0365C 100%);
+    color: white;
+    box-shadow: 0 8px 24px rgba(232,82,122,0.4);
+  }
+  .confirm-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(232,82,122,0.5);
+  }
+
+  .saludo-btn {
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    color: white;
+    box-shadow: 0 8px 24px rgba(37,211,102,0.3);
+  }
+  .saludo-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(37,211,102,0.4);
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 11px;
+    color: #AAA;
+    margin-top: 16px;
+    animation: fadeSlide 0.7s 0.8s ease both;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="dots" id="dots"></div>
+
+  <div class="surprise-badge">
+    <span class="shh">🤫</span>
+    <span>¡Es una sorpresa!</span>
+  </div>
+
+  <span class="header-emoji">🎂</span>
+  <p class="invited-label">¡Estás invitado!</p>
+  <h1 class="name">Valeria</h1>
+  <p class="turns">celebra su cumpleaños</p>
+  <div class="divider"></div>
+
+  <div class="details">
+    <div class="detail-row">
+      <span class="detail-icon">📅</span>
+      <div class="detail-text">
+        <span class="detail-label">Fecha</span>
+        <span class="detail-value">Viernes, 4 de julio de 2025</span>
+      </div>
+    </div>
+    <div class="detail-row">
+      <span class="detail-icon">🕓</span>
+      <div class="detail-text">
+        <span class="detail-label">Hora</span>
+        <span class="detail-value">4:00 p.m.</span>
+      </div>
+    </div>
+    <div class="detail-row">
+      <span class="detail-icon">📍</span>
+      <div class="detail-text">
+        <span class="detail-label">Lugar</span>
+        <span class="detail-value">Casa de los papás · Cartago, frente a PriceSmart</span>
+      </div>
+    </div>
+    <div class="detail-row">
+      <span class="detail-icon">🥩</span>
+      <div class="detail-text">
+        <span class="detail-label">Actividad</span>
+        <span class="detail-value">Carne asada</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="bring-box">
+    <p class="bring-title">🎒 ¿Qué traer?</p>
+    <div class="bring-items">
+      <div class="bring-item"><span>🍹</span><span>Lo de tomar</span></div>
+      <div class="bring-item"><span>🫓</span><span>5 tortillas</span></div>
+      <div class="bring-item"><span>🍿</span><span>1 paquete para picar</span></div>
+    </div>
+  </div>
+
+  <p class="note">¡Sería un honor contar con tu presencia en este día tan especial! ✨</p>
+
+  <div class="btn-group">
+    <a class="confirm-btn" href="https://forms.gle/ycwnvq4GdAi6KCVCA" target="_blank">
+      ✉️ &nbsp; Confirmar el Sí o el No
+    </a>
+    <a class="saludo-btn" href="https://wa.me/351967382949?text=Este%20es%20mi%20video-audio%20para%20Valeria" target="_blank">
+      🎤 &nbsp; Saludo en Video-audio para Valeria
+    </a>
+  </div>
+
+  <p class="footer-note">🗓️ Por favor confirma antes del 25 de junio</p>
+</div>
+
+<script>
+  const dotsEl = document.getElementById('dots');
+  const colors = ['#E8527A','#F2A7BC','#C9963A','#C3A8D1','#FFD6E0','#FFECD2'];
+  for (let i = 0; i < 18; i++) {
+    const d = document.createElement('div');
+    const size = Math.random() * 7 + 4;
+    d.className = 'dot';
+    d.style.cssText = `
+      width: ${size}px; height: ${size}px;
+      background: ${colors[Math.floor(Math.random() * colors.length)]};
+      left: ${Math.random() * 100}%;
+      top: ${Math.random() * 100}%;
+      animation-duration: ${4 + Math.random() * 5}s;
+      animation-delay: ${Math.random() * 4}s;
+    `;
+    dotsEl.appendChild(d);
+  }
+</script>
+</body>
+</html>
